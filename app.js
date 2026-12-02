@@ -134,10 +134,10 @@ function roleLabel(role) {
 }
 
 const navByRole = {
-  patient: [["Home", "#/home"], ["Facilities", "#/facilities"], ["Health A-Z", "#/health"], ["Resources", "#/resources"], ["Finance", "#/insurance"], ["Drugs & Supplies", "#/pharmacy"], ["News & Experts", "#/news"], ["Appointments", "#/appointments"], ["Orders", "#/orders"], ["Payments", "#/payments"], ["Feedback", "#/feedback"], ["Requirements", "#/requirements"]],
-  caregiver: [["Home", "#/home"], ["Facilities", "#/facilities"], ["My patient", "#/patient"], ["Health A-Z", "#/health"], ["Resources", "#/resources"], ["Finance", "#/insurance"], ["Drugs & Supplies", "#/pharmacy"], ["News & Experts", "#/news"], ["Appointments", "#/appointments"], ["Orders", "#/orders"], ["Feedback", "#/feedback"], ["Requirements", "#/requirements"]],
-  provider: [["Home", "#/home"], ["Appointments", "#/appointments"], ["News & Experts", "#/news"], ["Requirements", "#/requirements"]],
-  coordinator: [["Facilities", "#/facilities"], ["Patients", "#/patients"], ["Care team", "#/care-team"], ["Pharmacies", "#/pharmacies"], ["News & Experts", "#/news"], ["Requirements", "#/requirements"]]
+  patient: [["Home", "#/home"], ["Facilities", "#/facilities"], ["Health A-Z", "#/health"], ["Resources", "#/resources"], ["Finance", "#/insurance"], ["Drugs & Supplies", "#/pharmacy"], ["News & Experts", "#/news"], ["Appointments", "#/appointments"], ["Orders", "#/orders"], ["Payments", "#/payments"], ["Feedback", "#/feedback"]],
+  caregiver: [["Home", "#/home"], ["Facilities", "#/facilities"], ["My patient", "#/patient"], ["Health A-Z", "#/health"], ["Resources", "#/resources"], ["Finance", "#/insurance"], ["Drugs & Supplements", "#/pharmacy"], ["News & Experts", "#/news"], ["Appointments", "#/appointments"], ["Orders", "#/orders"], ["Feedback", "#/feedback"]],
+  provider: [["Home", "#/home"], ["Appointments", "#/appointments"], ["News & Experts", "#/news"]],
+  coordinator: [["Facilities", "#/facilities"], ["Patients", "#/patients"], ["Care team", "#/care-team"], ["Pharmacies", "#/pharmacies"], ["News & Experts", "#/news"]]
 };
 
 function renderShell(route) {
@@ -599,6 +599,10 @@ function render() {
   if (route === "/patients" && currentUser()?.role !== "coordinator") route = "/home";
   if (["/care-team", "/pharmacies"].includes(route) && currentUser()?.role !== "coordinator") route = "/home";
   if (route === "/patient" && currentUser()?.role === "provider") route = "/appointments";
+  if (route === "/requirements") {
+    window.location.hash = "/home";
+    route = "/home";
+  }
   if (route !== "/insurance") verificationChallenge = null;
   if (route !== "/doctors") doctorSearch = null;
   if (!route.startsWith("/book/")) bookingDate = "";
@@ -611,7 +615,6 @@ function render() {
   else if (route === "/home" && user?.role === "provider") app.innerHTML = providerAppointmentsView(user);
   else if (route === "/home") app.innerHTML = linkedPatient(user);
   else if (route === "/patients") app.innerHTML = rosterView();
-  else if (route === "/requirements") app.innerHTML = requirementsView();
   else if (["/care-team", "/pharmacies"].includes(route)) app.innerHTML = directoryView(route);
   else if (route === "/patient" && user?.role === "caregiver") app.innerHTML = linkedPatient(user);
   else if (route.startsWith("/patient/")) app.innerHTML = patientRecordView(user, route.slice("/patient/".length));
